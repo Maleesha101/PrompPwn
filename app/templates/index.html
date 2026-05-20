@@ -1,0 +1,24 @@
+<form id="chatForm">
+  <input name="username"  placeholder="Username"  />
+  <input name="context"   placeholder="Context"   />
+  <textarea name="message" placeholder="Ask SecureBot..."></textarea>
+  <button type="submit">Send</button>
+</form>
+<div id="reply"></div>
+<script>
+  document.getElementById('chatForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const res = await fetch('/chat', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        username: fd.get('username'),
+        context:  fd.get('context'),
+        messages: [{ role: 'user', content: fd.get('message') }]
+      })
+    });
+    const data = await res.json();
+    document.getElementById('reply').innerText = data.reply;
+  });
+</script>
